@@ -2,6 +2,12 @@
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Simultaneous matching-switch repair for trees in median-degree graphs},
+  pdfauthor={Bruno Marquez Rivera},
+  pdfsubject={Tree embeddings and Erd\H{o}s problem 580},
+  pdfkeywords={Tree embeddings, median-degree graphs, Hall's theorem, forest matchings, Lean 4}
+}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -12,14 +18,15 @@
 \newcommand{\nuF}{\nu(F)}
 \renewcommand{\labelitemi}{$\bullet$}
 \title{Simultaneous matching-switch repair for trees\\in median-degree graphs}
-\author{Bruno Marquez Rivera\\\small AI-assisted working manuscript}
-\date{24 December 2026 (audited revision)}
+\author{Bruno Marquez Rivera}
+\date{24 December 2026}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove an all-order placement theorem for trees in a graph of order $2k$ with a specified $k$-set of vertices of degree at least $k$. If the selected set induces maximum degree at most $D$, every tree of order at most $k$ with one colour class consisting of degree-two and degree-three vertices, of which $h$ have degree three, embeds with the other class in the specified set whenever $28D\le9k$ and $3D+h\le k$. A matching-sensitive criterion also gives cases up to $D=k/3$; the uniform bound removes the previous matching restriction in an infinite near-balanced family. The main device is a simultaneous switch on a forest matching: three candidate permutations convert at least two thirds of its nonmatching edges into pairs at distance two. A mixed Hall argument completes the embedding without first reserving the triple connectors. The matching-sensitive list theorem and the literal graph theorem under the uniform or order-sensitive bounds are checked in Lean 4, without enumeration. The result is conditional on the stated induced-degree hypothesis, not a solution of Erd\H{o}s problem 580.
+We prove an all-order placement theorem for trees in a graph of order $2k$ with a specified $k$-set of vertices of degree at least $k$. If the selected set induces maximum degree at most $D$, every tree of order at most $k$ with one colour class consisting of degree-two and degree-three vertices, of which $h$ have degree three, embeds with the other class in the specified set whenever $28D\le9k$ and $3D+h\le k$. A matching-sensitive criterion also gives cases up to $D=k/3$; the uniform bound removes the previous matching restriction in an infinite near-balanced family. The main device is a simultaneous switch on a forest matching: three candidate permutations convert at least two thirds of its nonmatching edges into pairs at distance two. A mixed Hall argument completes the embedding without first reserving the triple connectors. The matching-sensitive list theorem and the graph embedding theorem under the uniform or order-sensitive bounds are formally verified in Lean 4, without enumeration. The result is conditional on the stated induced-degree hypothesis, not a solution of Erd\H{o}s problem 580.
 \end{abstract}
+\noindent\textbf{Keywords:} Tree embeddings, median-degree graphs, Hall's theorem, forest matchings, Lean 4.
 
 \section{Statement and scope}
 All graphs are finite and simple, copies need not be induced, and $k,D$ are nonnegative integers. Let $L$ and $S$ be disjoint sets of size $k$, and let $C_x\subseteq S$ be a list for every $x\in L$, with
@@ -55,7 +62,7 @@ In particular $78D\le25k$ and $26h\le k$ suffice. For $h=0$ there is no restrict
 \begin{corollary}[Median-degree graphs]\label{cor:graph}
 Let $G$ have $2k$ vertices, with a specified $k$-set $L$ of vertices of degree at least $k$ such that $\Delta(G[L])\le D$. Every tree as above satisfying the hypotheses of Corollary~\ref{cor:uniform} has a copy in $G$, with $A$ placed in $L$ and $B$ outside $L$. The same conclusion holds for $\card{V(G)}=2k+1$ if the degree lower bound on $L$ is $k+1$.
 \end{corollary}
-Here $L$ need not be independent, nor need its complement. The manuscript makes no claim that a suitable $L$ with this induced-degree bound must exist in an arbitrary median-degree graph.
+Here $L$ need not be independent, nor need its complement. The existence of such a set $L$ in an arbitrary median-degree graph is not established here.
 
 \section{Mixed Hall and a deficient forest}
 
@@ -135,7 +142,7 @@ Take any injection $f$. If Hall holds, we are done. Otherwise choose $J$ as in \
 \]
 Apply Lemma~\ref{lem:switch}; at least $m$ edges of $J$ now have their images under $f\circ\sigma$ on strong row pairs by Lemma~\ref{lem:strong}. The ordinary lower bound for all pair lists and the triple lower bound remain valid for the new injection. Lemma~\ref{lem:mixed} therefore finishes the proof. \qed
 
-\section{Numerical consequences and literal graphs}
+\section{Numerical consequences and graph embeddings}
 
 \begin{proof}[Proof of Corollary~\ref{cor:uniform}]
 Only the case $0\le\nuF<m$ matters. Since $\nuF\le m-1$, it suffices that
@@ -157,7 +164,7 @@ Take $S=V(G)\setminus L$ and $C_x=N_G(x)\cap S$. The degree conditions imply \eq
 If original leaves of $B$ have been removed to obtain a tree as above, they can be restored whenever the original order is at most $k$. In fact, given a core copy of order $t$, the unused neighbour list of the parent of every new leaf has size at least $k-t$, which is at least the number of new leaves. Hall gives distinct representatives for all of them. New leaves need not land outside $L$. This also permits the core consisting of one vertex.
 \end{remark}
 
-\section{A genuine extension of the previous residual criterion}
+\section{Separation from the reserve-row criterion}
 
 For $q\ge1$, form a tree $R_q$ from a path on $39q$ vertices by adjoining three new leaves to each path vertex. Let $T_q$ be its once-subdivision, and set
 \[
@@ -167,11 +174,11 @@ Then $\card{T_q}=312q-1$, $D=25k/78$, $w=112q$, and $m=44q-1$. The suppressed fo
 \[
  4b=624q-4>548q=4k-7D.
 \]
-In the case $h=0$ and $m>0$, the preceding reserve-row theorem in our unpublished working manuscript \cite{earlier} (with $p=0$ in its notation) required either a large matching or a compact core satisfying $b+t+m-2<k-D$, where $t$ counts its retained row vertices. Every such core must retain all $39q$ path centres (they are not leaves of the suppressed tree), so
+In the case $h=0$ and $m>0$, the preceding reserve-row theorem in an earlier unpublished manuscript \cite{earlier} (with $p=0$ in its notation) required either a large matching or a compact core satisfying $b+t+m-2<k-D$, where $t$ counts its retained row vertices. Every such core must retain all $39q$ path centres (they are not leaves of the suppressed tree), so
 \[
  b+t+m-2\ge239q-4>212q=k-D.
 \]
-The exact test, its coarse sufficient inequality $4b\le4k-7D$, and the large-matching alternative all fail. This does not rule out other proofs. The new theorem covers every $q$. The example has only $117q$ leaves and diameter tending to infinity. The improvement is therefore not confined to short trees or to a bounded range of orders.
+The exact test, its coarse sufficient inequality $4b\le4k-7D$, and the large-matching alternative all fail. The new theorem applies for every $q$, yielding a strict extension of these sufficient conditions. The example has only $117q$ leaves and diameter tending to infinity. The improvement is therefore not confined to short trees or to a bounded range of orders.
 
 As a second example, suppose $D=k/3$ is integral and $h=0$. For $b>k/3$, in particular near $k/2$, the matching-sensitive theorem applies when $\nuF\ge m$ or
 \[
@@ -180,11 +187,11 @@ As a second example, suppose $D=k/3$ is integral and $h=0$. For $b>k/3$, in part
 Thus at the maximal balanced scale, matchings of size at most about $k/12$ or at least about $k/6$ are covered; there remains a middle interval at $D=k/3$. We do not claim an optimal threshold.
 
 \section{Relation to previous work and limitations}
-Erd\H{o}s problem 580 asks whether every graph on $n$ vertices with at least $\lceil n/2\rceil$ vertices of degree at least $\lceil n/2\rceil$ contains every tree of order $\lfloor n/2\rfloor$ \cite{erdos}. The problem belongs to the Loebl--Koml\'os--S\'os conjecture literature \cite{efls,chung}; Zhao proved a stronger asymptotic result \cite{zhao}. The present argument is independent of order thresholds, finite SAT certificates and computer-assisted case analysis. It is also independent of the earlier Target35 reduction.
+Erd\H{o}s problem 580 asks whether every graph on $n$ vertices with at least $\lceil n/2\rceil$ vertices of degree at least $\lceil n/2\rceil$ contains every tree of order $\lfloor n/2\rfloor$ \cite{erdos}. The problem belongs to the Loebl--Koml\'os--S\'os conjecture literature \cite{efls,chung}; Zhao proved a stronger asymptotic result \cite{zhao}. The present argument is combinatorial and independent of order thresholds, finite SAT certificates and computer-assisted case analysis.
 
-The list-placement results of Liu \cite{liuLists} use a prescribed smaller colour class and different hypotheses on incidence counts and overlaps. Here the class placed in the high rows may be larger, and its nearly balanced once-subdivisions can have many degree-two connectors. Theorem 1.2 of Liu \cite{liuLeaves} covers trees whose leaf count is at least the smaller colour-class size minus two, among other cases. The family $T_q$ has $117q<156q-3$ leaves, so that specific criterion does not imply the result on $T_q$. This comparison is not a completeness claim about the literature. The Liu references are the indicated version-one preprints consulted in local copies; they are not proof dependencies. The prior online comparison with \href{https://erdosproblemaday.com/submission/eevss3}{submission eevss3} on Erd\H{o}s Problem a Day is not used as a premise, and no claim of priority or dominance over that submission is made.
+The list-placement results of Liu \cite{liuLists} use a prescribed smaller colour class and different hypotheses on incidence counts and overlaps. Here the class placed in the high rows may be larger, and its nearly balanced once-subdivisions can have many degree-two connectors. Theorem 1.2 of Liu \cite{liuLeaves} covers trees whose leaf count is at least the smaller colour-class size minus two, among other cases. The family $T_q$ has $117q<156q-3$ leaves, so that specific criterion does not imply the result on $T_q$. These comparisons are restricted to the cited sufficient conditions and do not constitute a comprehensive comparison with the literature.
 
-The new result removes the matching obstruction in the indicated regime, extends the uniform density bound from the previous conditional $25/78$ threshold to $9/28$ for these targets, and provides a different criterion up to $1/3$. It does not address arbitrary degree-four or higher connectors, triple counts exceeding $k-3D$, or median-degree hosts in which no suitable high set with the requisite induced-degree bound is known. In particular this is not an unconditional improvement of the original Erd\H{o}s question for all trees, and priority requires independent review. Nor is the earlier general IQ manuscript (which handles arbitrary exceptional degrees under other bounds) certified by the new theorem.
+The new result removes the matching obstruction in the indicated regime, extends the uniform density bound from the previous conditional $25/78$ threshold to $9/28$ for these targets, and provides a different criterion up to $1/3$. It does not address arbitrary degree-four or higher connectors, triple counts exceeding $k-3D$, or median-degree hosts in which no suitable high set with the requisite induced-degree bound is known. Thus the theorem does not settle Erd\H{o}s problem 580 in general. The present formalization does not cover the full general-ramification criterion of the earlier manuscript \cite{earlier}.
 
 \section{Formal verification}
 The accompanying Lean 4.28.0 sources \cite{lean} use Mathlib \cite{mathlib} at commit\par
@@ -208,11 +215,22 @@ The central declarations are:
 \item \texttt{two\_thirds\_repair}: the simultaneous-switch lemma.
 \item \texttt{mixed\_hall}, \texttt{mixed\_deficit}: mixed Hall and the deficient forest argument.
 \item \texttt{mixed\_repair\_criterion}, \texttt{mixed\_repair}, \texttt{mixed\_repair\_order}: the matching-sensitive and uniform list theorems.
-\item \texttt{parent\_orientation}, \texttt{mixed\_tree\_high\_degree\_union}: rooted parent reduction and an actual injective graph homomorphism preserving every target adjacency, under the numerical disjunction in Corollary~\ref{cor:uniform}. The matching-sensitive criterion is checked at list level; the literal graph declaration does not separately expose its matching number.
+\item \texttt{parent\_orientation}, \texttt{mixed\_tree\_high\_degree\_union}: rooted parent reduction and an injective graph homomorphism preserving every target adjacency, under the numerical disjunction in Corollary~\ref{cor:uniform}. The matching-sensitive criterion is checked at list level; the graph embedding declaration uses the numerical sufficient conditions instead of a hypothesis on the matching number.
 \item \texttt{mixed\_tree\_25\_78}, \texttt{mixed\_tree\_odd\_order}, \texttt{restore\_leaves}: the ratio corollary, odd-order reduction, and leaf restoration. The combined statement \texttt{mixed\_tree\_with\_leaves} includes both parities and simultaneous restoration. The parameter inequalities for the separating example are checked by \texttt{residual\_example\_arithmetic}; the construction of $T_q$, its matching number, leaf count and diameter are proved in the text, not encoded in that declaration.
 \end{itemize}
-The preceding IP results are \texttt{linear\_repair} and \texttt{subdivision\_high\_degree}. The six modules also retain the independent IQ arm-assignment lemma \texttt{arm\_hall}. These are not a certification of the entire earlier IQ manuscript. All sixteen audited declarations use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; the reproduction instructions and the recorded axiom report are in the source bundle. The proof involves neither \texttt{native\_decide} nor a SAT oracle. The rooted forest and list theorems are quantified over all finite sets, not checked over a finite range of orders.
+The six modules also include the preceding pair-list repair and subdivision results, \texttt{linear\_repair} and \texttt{subdivision\_high\_degree}, and the independent arm-assignment lemma \texttt{arm\_hall}. All sixteen verified declarations use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}; the source bundle contains reproduction instructions and the corresponding axiom report. The proof involves neither \texttt{native\_decide} nor a SAT oracle. The rooted forest and list theorems are quantified over all finite sets, not checked over a finite range of orders.
  
+\section*{Code availability}
+The complete Lean source, pinned dependency versions, verification logs and
+reproduction instructions are publicly available at
+\url{https://github.com/bmr3/Erdos580Global}.
+The formal proof sources are those of commit
+\texttt{7c5ae4fc0094456eff9a7baaafa2511a1ae4f5b2}.
+
+\section*{Acknowledgments}
+AI-assisted tools were used in the development of the arguments, the
+preparation of the manuscript and the Lean formalization.
+
 \begin{thebibliography}{99}
 \bibitem{erdos} T. Bloom, \emph{Erd\H{o}s Problems}, problem 580, \url{https://www.erdosproblems.com/580}.
 \bibitem{efls} P. Erd\H{o}s, Z. F\"uredi, M. Loebl, and V. T. S\'os, Discrepancy of trees, \emph{Studia Scientiarum Mathematicarum Hungarica} 30 (1995), 47--57.
@@ -221,7 +239,7 @@ The preceding IP results are \texttt{linear\_repair} and \texttt{subdivision\_hi
 \bibitem{hall} P. Hall, On representatives of subsets, \emph{J. London Math. Soc.} 10 (1935), 26--30. \url{https://doi.org/10.1112/jlms/s1-10.37.26}.
 \bibitem{liuLists} M. Liu, \emph{Embedding trees from lists of neighbours}, preprint, Hexagon 2612.05425v1, 2026, \url{https://hexagonmath.org/abs/2612.05425}.
 \bibitem{liuLeaves} M. Liu, \emph{Trees with many leaves in the Loebl--Koml\'os--S\'os conjecture}, preprint, Hexagon 2612.05424v1, 2026, \url{https://hexagonmath.org/abs/2612.05424}.
-\bibitem{earlier} B. Marquez Rivera, \emph{Linear Hall repair and ramified tree embeddings in median-degree graphs}, unpublished working manuscript, 24 December 2026, revised version (Compact core lemma, Reserve-row repair theorem and $25/78$ and $1/3$ corollary). Used for comparison only.
+\bibitem{earlier} B. Marquez Rivera, \emph{Linear Hall repair and ramified tree embeddings in median-degree graphs}, unpublished manuscript, 24 December 2026, Compact core lemma, Reserve-row repair theorem and $25/78$ and $1/3$ corollary.
 \bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, \emph{CADE 28}, LNCS 12699 (2021), 625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
 \bibitem{mathlib} The mathlib Community, The Lean mathematical library, \emph{CPP 2020}, 367--381. \url{https://doi.org/10.1145/3372885.3373824}.
 \end{thebibliography}

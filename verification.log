@@ -1,0 +1,128 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking Global580LinearRepair
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:231:5: warning: unused variable `hloop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:320:5: warning: unused variable `hpos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:411:19: warning: This simp argument is unused:
+  h.1
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵,̵h̵.̵1̵,̵h̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲,̲ ̲h̲.̲2̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:411:23: warning: This simp argument is unused:
+  h.2
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵,̵h̵.̵1̵,̵h̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲,̲ ̲h̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:413:22: warning: This simp argument is unused:
+  h'.1
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵'̵,̵h̵'̵.̵1̵,̵h̵'̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲'̲,̲ ̲h̲'̲.̲2̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:413:27: warning: This simp argument is unused:
+  h'.2
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵'̵,̵h̵'̵.̵1̵,̵h̵'̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲'̲,̲ ̲h̲'̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:538:26: warning: This simp argument is unused:
+  Subtype.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [id_eq,̵ ̵S̵u̵b̵t̵y̵p̵e̵.̵c̵o̵e̵_̵m̵k̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Global580.linear_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.subdivision_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Global580ArmHall
+'Global580.arm_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Global580CutRepair
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580CutRepair.lean:15:5: warning: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580CutRepair.lean:191:60: warning: 'tauto' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580CutRepair.lean:191:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580CutRepair.lean:183:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Global580.two_thirds_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Global580MixedHall
+'Global580.mixed_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Global580MixedGraph
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580MixedGraph.lean:240:80: warning: This simp argument is unused:
+  dif_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵x̵,̵h̵i̵,̵h̵j̵,̵d̵i̵f̵_̵p̵o̵s̵,̵d̵i̵f̵_̵n̵e̵g̵]̵[̲i̲x̲,̲ ̲h̲i̲,̲ ̲h̲j̲,̲ ̲d̲i̲f̲_̲p̲o̲s̲]̲ at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580MixedGraph.lean:266:30: warning: This simp argument is unused:
+  Sum.elim_inr
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵l̵,̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵r̵,̵p̵a̵i̵r̵L̵i̵s̵t̵s̵,̵t̵r̵i̵p̵l̵e̵L̵i̵s̵t̵s̵]̵[̲S̲u̲m̲.̲e̲l̲i̲m̲_̲i̲n̲l̲,̲ ̲p̲a̲i̲r̲L̲i̲s̲t̲s̲,̲ ̲t̲r̲i̲p̲l̲e̲L̲i̲s̲t̲s̲]̲ at hm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580MixedGraph.lean:266:53: warning: This simp argument is unused:
+  tripleLists
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵l̵,̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵r̵,̵p̵a̵i̵r̵L̵i̵s̵t̵s̵,̵t̵r̵i̵p̵l̵e̵L̵i̵s̵t̵s̵]̵[̲S̲u̲m̲.̲e̲l̲i̲m̲_̲i̲n̲l̲,̲ ̲S̲u̲m̲.̲e̲l̲i̲m̲_̲i̲n̲r̲,̲ ̲p̲a̲i̲r̲L̲i̲s̲t̲s̲]̲ at hm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580MixedGraph.lean:280:17: warning: This simp argument is unused:
+  Sum.elim_inl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵l̵,̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵r̵,̵p̵a̵i̵r̵L̵i̵s̵t̵s̵,̵t̵r̵i̵p̵l̵e̵L̵i̵s̵t̵s̵]̵[̲S̲u̲m̲.̲e̲l̲i̲m̲_̲i̲n̲r̲,̲ ̲p̲a̲i̲r̲L̲i̲s̲t̲s̲,̲ ̲t̲r̲i̲p̲l̲e̲L̲i̲s̲t̲s̲]̲ at hm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580MixedGraph.lean:280:43: warning: This simp argument is unused:
+  pairLists
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵l̵,̵S̵u̵m̵.̵e̵l̵i̵m̵_̵i̵n̵r̵,̵p̵a̵i̵r̵L̵i̵s̵t̵s̵,̵t̵r̵i̵p̵l̵e̵L̵i̵s̵t̵s̵]̵[̲S̲u̲m̲.̲e̲l̲i̲m̲_̲i̲n̲l̲,̲ ̲S̲u̲m̲.̲e̲l̲i̲m̲_̲i̲n̲r̲,̲ ̲t̲r̲i̲p̲l̲e̲L̲i̲s̲t̲s̲]̲ at hm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Global580.parent_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_high_degree_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Global580Consequences
+'Global580.mixed_tree_25_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.restore_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_with_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.residual_example_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.linear_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.subdivision_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.arm_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.two_thirds_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.parent_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_high_degree_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_25_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.restore_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_with_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.residual_example_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 16 declarations audited; no nonstandard axioms, no proof escapes; all six modules checked from source.

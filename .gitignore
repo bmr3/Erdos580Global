@@ -1,0 +1,8 @@
+/mathlib/
+/.lake/
+*.olean
+*.ilean
+*.c
+*.aux
+*.out
+*.synctex.gz

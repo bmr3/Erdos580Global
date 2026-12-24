@@ -1,0 +1,43 @@
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:231:5: warning: unused variable `hloop`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:320:5: warning: unused variable `hpos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:411:19: warning: This simp argument is unused:
+  h.1
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵,̵h̵.̵1̵,̵h̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲,̲ ̲h̲.̲2̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:411:23: warning: This simp argument is unused:
+  h.2
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵,̵h̵.̵1̵,̵h̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲,̲ ̲h̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:413:22: warning: This simp argument is unused:
+  h'.1
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵'̵,̵h̵'̵.̵1̵,̵h̵'̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲'̲,̲ ̲h̲'̲.̲2̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:413:27: warning: This simp argument is unused:
+  h'.2
+
+Hint: Omit it from the simp argument list.
+  simp [̵e̵d̵g̵e̵,̵h̵'̵,̵h̵'̵.̵1̵,̵h̵'̵.̵2̵]̵[̲e̲d̲g̲e̲,̲ ̲h̲'̲,̲ ̲h̲'̲.̲1̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/dac3e505babf/Global580/residual/release/Global580LinearRepair.lean:538:26: warning: This simp argument is unused:
+  Subtype.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [id_eq,̵ ̵S̵u̵b̵t̵y̵p̵e̵.̵c̵o̵e̵_̵m̵k̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Global580.linear_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.subdivision_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

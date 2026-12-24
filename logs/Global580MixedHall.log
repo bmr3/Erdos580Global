@@ -1,0 +1,5 @@
+'Global580.mixed_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_repair' depends on axioms: [propext, Classical.choice, Quot.sound]

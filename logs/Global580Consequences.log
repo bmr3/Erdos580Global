@@ -1,0 +1,5 @@
+'Global580.mixed_tree_25_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.restore_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.mixed_tree_with_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Global580.residual_example_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

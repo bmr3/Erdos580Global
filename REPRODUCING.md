@@ -16,6 +16,7 @@ elan toolchain install leanprover/lean4:v4.28.0
 # Verify the archived proof sources and recorded logs BEFORE replay:
 sha256sum -c SHA256SUMS
 # On macOS without sha256sum, use: shasum -a 256 -c SHA256SUMS
+set -o pipefail
 bash reproduce.sh 2>&1 | tee replay.log
 ```
 

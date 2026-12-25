@@ -1,0 +1,2 @@
+'Erdos580.contains_of_induced_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.high_core_free' depends on axioms: [propext, Classical.choice, Quot.sound]

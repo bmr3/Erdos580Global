@@ -1,0 +1,2 @@
+'Erdos580.median_tree_all_orders_leaf_sensitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.strict_bound_leaf_or_small' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Erdos580.unique_parent_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.extend_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.tree_path_plan' depends on axioms: [propext, Classical.choice, Quot.sound]

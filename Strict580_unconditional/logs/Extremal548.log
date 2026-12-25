@@ -1,0 +1,5 @@
+'Erdos548.tree_free_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.contains_iff_isContained' does not depend on any axioms
+'Erdos580.tree_free_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.contains_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.lower_m_nonstrict' depends on axioms: [propext, Classical.choice, Quot.sound]

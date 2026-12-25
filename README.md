@@ -1,3 +1,25 @@
+# Global580 — structural tree-embedding results
+
+## Latest result: unconditional strict two-thirds bound (25 December 2026)
+
+Let `G` be a finite simple graph on `n` vertices with at least `ceil(n/2)` vertices of degree at least `ceil(n/2)`. Put `k = floor(n/2)`. For every integer `m ≥ 1` with
+
+$$1500000m \le 1000001k,$$
+
+`G` contains every tree of order `m` (an injective adjacency-preserving copy). Equivalently, the coefficient is `2/3 + 1/1500000`. This theorem holds at every finite order, for both parities, without any further host or tree hypothesis. **The full conjecture, which asks for all `m ≤ k`, is not claimed.**
+
+- [Complete mathematical proof and reproduction instructions](Strict580_unconditional/README.md)
+- [Formal statement and proof](Strict580_unconditional/Erdos580/StrictUnconditional.lean): `Erdos580.median_tree_all_orders_strict_literal`
+- [LaTeX manuscript](Strict580_unconditional/manuscript.tex)
+- [Reproduction script](Strict580_unconditional/reproduce.sh) · [Recorded clean rebuild](Strict580_unconditional/rebuild.log) · [Axiom audit](Strict580_unconditional/logs/Audit.log)
+- [Standalone reproducibility ZIP](release/Global580_StrictBound_Unconditional.zip)
+
+The proof replaces the earlier Woodall-dependent block-cycle route with a robust connected reservoir, residual-density paths and tree-path assembly. The previous mathematical hypothesis corresponding to Woodall is **eliminated**, not merely assumed. Lean 4.28.0 checks the entire dependency chain, including the bundled tree-free edge-bound proof, with Mathlib pinned to the revision documented in the package. The recorded local clean rebuild completed successfully. Its final declaration uses only `propext`, `Classical.choice` and `Quot.sound`; no `sorryAx`, `native_decide` or custom axioms. No independent referee or novelty certification is claimed. The manuscript is provided as LaTeX source; a compiled PDF of this new result is not yet included.
+
+To reproduce this new result, follow its own README and run its own script inside `Strict580_unconditional/`. The previous root-level reproduction script continues to check the earlier matching-switch result below.
+
+---
+
 # Simultaneous matching-switch repair — Global580
 
 **An all-order, conditional tree-embedding theorem for Erdős problem 580.**

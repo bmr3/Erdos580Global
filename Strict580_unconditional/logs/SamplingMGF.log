@@ -1,0 +1,60 @@
+Erdos580/SamplingMGF.lean:22:10: warning: This simp argument is unused:
+  Equiv.swap_apply_def
+
+Hint: Omit it from the simp argument list.
+  simp [E̵q̵u̵i̵v̵.̵s̵w̵a̵p̵_̵a̵p̵p̵l̵y̵_̵d̵e̵f̵,̵ ̵hxy, hx, hy, Ne.symm hxy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:25:10: warning: This simp argument is unused:
+  Equiv.swap_apply_def
+
+Hint: Omit it from the simp argument list.
+  simp [E̵q̵u̵i̵v̵.̵s̵w̵a̵p̵_̵a̵p̵p̵l̵y̵_̵d̵e̵f̵,̵ ̵hxy, Ne.symm hxy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:25:32: warning: This simp argument is unused:
+  hxy
+
+Hint: Omit it from the simp argument list.
+  simp [Equiv.swap_apply_def, h̵x̵y̵,̵ ̵Ne.symm hxy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:25:37: warning: This simp argument is unused:
+  Ne.symm hxy
+
+Hint: Omit it from the simp argument list.
+  simp [Equiv.swap_apply_def, hxy,̵ ̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵x̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:28:50: warning: unused variable `hnx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos580/SamplingMGF.lean:35:10: warning: This simp argument is unused:
+  Equiv.swap_apply_def
+
+Hint: Omit it from the simp argument list.
+  simp [E̵q̵u̵i̵v̵.̵s̵w̵a̵p̵_̵a̵p̵p̵l̵y̵_̵d̵e̵f̵,̵ ̵hxy, Ne.symm hxy, hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:35:37: warning: This simp argument is unused:
+  Ne.symm hxy
+
+Hint: Omit it from the simp argument list.
+  simp [Equiv.swap_apply_def, hxy, N̵e̵.̵s̵y̵m̵m̵ ̵h̵x̵y̵,̵ ̵hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:47:10: warning: This simp argument is unused:
+  Equiv.swap_apply_def
+
+Hint: Omit it from the simp argument list.
+  simp [E̵q̵u̵i̵v̵.̵s̵w̵a̵p̵_̵a̵p̵p̵l̵y̵_̵d̵e̵f̵,̵ ̵hx, hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos580/SamplingMGF.lean:50:10: warning: This simp argument is unused:
+  Equiv.swap_apply_def
+
+Hint: Omit it from the simp argument list.
+  simp [E̵q̵u̵i̵v̵.̵s̵w̵a̵p̵_̵a̵p̵p̵l̵y̵_̵d̵e̵f̵,̵ ̵hx, hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Erdos580.sample_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'Erdos580.median_tree_all_orders_combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.strict_range_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.median_tree_all_orders_strict_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.residual_tree_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.median_tree_even_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.median_tree_all_orders_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

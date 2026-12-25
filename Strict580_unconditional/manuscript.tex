@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\title{A Strict Two-Thirds Tree-Embedding Bound in Median-Degree Graphs}
+\author{Bruno M\'arquez Rivera}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be an $n$-vertex graph with at least $\lceil n/2\rceil$ vertices of degree at least $\lceil n/2\rceil$. We prove that $G$ contains every tree of order at most $(2/3+1/1500000)\lfloor n/2\rfloor$, for every finite $n$. The proof combines a dense-core reduction with a single robust reservoir, a residual edge-count estimate, and a path decomposition controlled by the number of leaves. The embedding argument does not use a long-cycle theorem. The complete finite-order statement is formalized in Lean.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+Let $n,m$ be positive integers and $k=\lfloor n/2\rfloor$. Suppose that $G$ is a simple graph on $n$ vertices with at least $\lceil n/2\rceil$ vertices of degree at least $\lceil n/2\rceil$. If
+\[
+1500000m\le1000001k,
+\]
+then $G$ contains every tree on $m$ vertices.
+\end{theorem}
+Containment throughout means an injective adjacency-preserving map. The conclusion is a uniform partial result for the vertex formulation of Erd\H{o}s problem 580 \cite{erdos580}. It does not address the entire conjectured range $m\le k$; Zhao's theorem establishes the full range for sufficiently large orders \cite{zhao}. We use the sharp tree-free edge bound, i.e. the Erd\H{o}s--S\'os inequality
+\begin{equation}\label{eq:es}
+2e(B)\le (t-2)|V(B)|
+\end{equation}
+whenever $B$ contains no copy of a specified $t$-vertex tree, $t\ge2$. A proof of this inequality is included in the accompanying formalization (Erd\H{o}s problem 548 \cite{erdos548}); no external axiom for it is introduced.
+\section{The dense core of a counterexample}
+It suffices initially to treat $n=2k$. The cases $m=1,2$ are immediate; hence assume $m\ge3$. Write $d_A(v)=|N_G(v)\cap A|$ and $e(A)=e(G[A])$.
+\begin{lemma}\label{lem:normalize}
+If a counterexample exists with $m\le k$, there is one in which the set $L$ of vertices of degree at least $k$ has cardinality $k$, every vertex of $L$ has degree exactly $k$, and $L^c$ is independent.
+\end{lemma}
+\begin{proof}
+Take an edge-minimal spanning subgraph satisfying the degree hypothesis. It still avoids the tree. Deleting any edge can remove at most two vertices from the high-degree set. Therefore that set has size at most $k+1$. If it has size $k+1$, every edge must have both endpoints high, so the high set induces a clique of order $k+1$, a contradiction. Thus it has size $k$. If a high vertex has degree greater than $k$, it has a neighbor outside the high set, and their edge can be deleted. Finally an edge between two low vertices could also be deleted. Both contradict minimality.
+\end{proof}
+Let $r$ be the number of leaves of the forbidden tree $T$, and let $A$ be its internal tree on $a=m-r$ vertices. Any embedding of $A$ into $G[L]$ extends to $T$, by greedily attaching leaves: each parent has $k\ge m$ neighbors, and fewer than $m$ vertices are occupied. If $a=1$ the tree is a star and already embeds, so $a\ge2$. The degree sum in the normalized graph gives
+\[
+e(G)=k^2-e(L).
+\]
+Applying \eqref{eq:es} to $G$ and to $G[L]$ with the respective forbidden trees gives
+\begin{equation}\label{eq:core}
+k^2\le e(L)+k(m-2),\qquad 2e(L)\le(a-2)k.
+\end{equation}
+In particular $2k+r+6\le3m$. Under the size hypothesis of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:leaves}
+500000(r+6)\le k,\qquad k\ge4000000,
+\end{equation}
+since $r\ge2$. The first inequality in \eqref{eq:core} also implies $e(L)\ge .333332k^2$, so $a-2\ge .666664k\ge .66k$.
+
+Set $D=\{v\in L:d_L(v)<.32k\}$ and $J=L\setminus D$. Applying \eqref{eq:es} to $G[J]$ and the internal tree, and using
+$e(J)=e(L)-\sum_{v\in D}d_L(v)+e(D)$, yields
+\[
+\sum_{v\in D}(a-2-2d_L(v))+2e(D)
+\le (a-2)k-2e(L)\le k^2/500000.
+\]
+The last inequality follows from \eqref{eq:core} and $1500000m\le1000001k$. Every summand on the left is greater than $.02k$. Thus $|D|\le k/10000$. Putting $N=|J|$ gives
+\begin{equation}\label{eq:J}
+.9999k\le N\le k,\qquad d_J(v)\ge .31N\ (v\in J),\qquad e(J)\ge .332N^2.
+\end{equation}
+Indeed $d_J(v)\ge .32k-|D|$ and $e(J)\ge e(L)-k|D|$.
+\section{A single robust reservoir}
+We first record the elementary sampling estimate used below.
+\begin{lemma}\label{lem:tail}
+Let $Z$ be a uniform $s$-element subset of a finite set. If exchanging one element of $Z$ changes a real-valued function $f(Z)$ by at most $c$, then for $t\ge0$, $tc\le1/8$, and $u\ge0$,
+\[
+\Pr(f(Z)\le\mathbb Ef(Z)-u)\le
+\exp\big((53/400)st^2c^2-tu\big).
+\]
+\end{lemma}
+\begin{proof}
+Expose the vertices of the sample in uniformly random order, and take the martingale of conditional means. Given a prefix, the conditional means corresponding to two possible next vertices differ by at most $c$: couple their remaining completions by the transposition of these two vertices. The completed sets are either identical or differ by one exchange. Thus each martingale increment, conditional on the prefix, has mean zero and takes values in an interval of length at most $c$. A mean-zero variable $X$ in such an interval has $|X|\le c$ and $\mathbb EX^2\le c^2/4$ (use the product of its distances from the interval endpoints). For $|x|\le1/8$, the Taylor series gives $e^x\le1+x+.53x^2$. It follows that $\mathbb E(e^{-tX}\mid\text{prefix})\le \exp((53/400)t^2c^2)$. Iterating over $s$ exposures and applying Markov's inequality proves the claim.
+\end{proof}
+Define
+\[
+S'=\{v\in L^c:20d_J(v)\ge N\},\quad H=J\cup S',\quad
+s=\lfloor N/25\rfloor.
+\]
+In view of \eqref{eq:leaves} and \eqref{eq:J}, $s\ge159984$ and $2k\le52s$.
+\begin{lemma}\label{lem:sample}
+There exists $R\subseteq J$ of size $s$ such that
+\[
+d_R(v)\ge .29s\ (v\in J),\quad
+d_R(v)\ge .03s\ (v\in H),\quad e(R)\ge .325s^2.
+\]
+\end{lemma}
+\begin{proof}
+Choose $R$ uniformly among the $s$-subsets of $J$. The exact mean of $d_R(v)$ is $s d_J(v)/N$, and its exchange Lipschitz constant is $1$. For each $v\in H$ the required bound is at least $.02s$ below its mean. Use Lemma~\ref{lem:tail} with $t=.04$ and $u=.02s$. The sum of the failure probabilities over $H$ is at most $52s\exp(-.00058s)<1/4$. Explicitly, with $x=.00058s\ge90$, this is bounded by $(5200000/58)x e^{-x}\le (5200000/58)8!/90^7<1/4$.
+
+For the induced edge count the mean is $s(s-1)e(J)/(N(N-1))\ge .331s^2$, and the exchange Lipschitz constant is at most $s$. Take $t=1/(50s)$ and $u=.006s^2$. The failure probability is at most $\exp(-.000067s)\le e^{-9}\le4!/9^4<1/4$. The union bound proves the existence.
+\end{proof}
+\begin{lemma}\label{lem:robust}
+Let $U$ be any set of vertices with $|U\cap R|\le s/50$. The graph on $K=R\setminus U$ is connected and has diameter at most eight.
+\end{lemma}
+\begin{proof}
+Every vertex of $K$ has at least $.27s$ neighbors in $K$, and $e(K)\ge .305s^2$, by deletion of at most $.02s$ vertices. If there were a partition into two nonempty parts with no cross-edge, their sizes $a,b$ would satisfy $a,b\ge .27s$ and $a+b\le s$. Therefore $a^2+b^2\le(.73^2+.27^2)s^2=.6058s^2$ (maximize first at fixed sum, then at sum $s$). This contradicts $2e(K)\ge .61s^2$.
+
+If a shortest path has length at least nine, its vertices at positions $0,3,6,9$ have pairwise disjoint open neighborhoods in $K$: a common neighbor would shorten the path. Their combined cardinality is at least $4(.27s)>s$, a contradiction.
+\end{proof}
+\section{Density survives the deletion of occupied vertices}
+\begin{lemma}\label{lem:fresh}
+For any $U\subseteq V(G)$ with $1500000|U|\le1000001k$, the set $F=H\setminus(U\cup R)$ contains a path on 20000 vertices.
+\end{lemma}
+\begin{proof}
+Write $Q=J\setminus(U\cup R)$ and $E=L^c\setminus S'$. Since $|D|\le .0001k$, $|R|\le .04k$, and $|U|\le (2/3+1/1500000)k$, we have $|Q|\ge .29k$ and $k-|U|-|R|-|D|\ge .29k$. For $q\in Q$, the exact degree $k$ gives
+\[
+k\le d_F(q)+d_E(q)+|U|+|R|+|D|.
+\]
+The symmetry of the cut sum and the definition of $S'$ yield
+\[
+\sum_{q\in Q}d_E(q)=\sum_{v\in E}d_Q(v)\le k^2/20.
+\]
+As $Q\subseteq F$, summing the pointwise inequality gives
+\[
+2e(F)\ge (.29^2-.05)k^2=.0341k^2.
+\]
+Since $|F|\le2k$ and $k\ge4000000$, we get $e(F)\ge20000|F|$. Also $F$ is nonempty. Repeatedly delete vertices of degree less than 20000, preserving $e(B)\ge20000|B|$ in the current induced subgraph $B$. A singleton cannot satisfy this inequality, so the process stops at a nonempty subgraph of minimum degree at least 20000. Greedily extend a simple path there to 20000 vertices.
+\end{proof}
+\begin{lemma}\label{lem:extend}
+Suppose $x\in H$, $1500000|U|\le1000001k$, and $|U\cap R|+9\le\lfloor s/50\rfloor$. For every $1\le h\le20000$ there are $h$ distinct fresh vertices in $H\setminus U$ forming a path attached to $x$; at most nine of the fresh vertices belong to $R$.
+\end{lemma}
+\begin{proof}
+For $h\le9$, greedily choose them from $R\setminus U$, using $d_R(v)\ge .03s$ for all $v\in H$. For $h>9$, Lemma~\ref{lem:fresh} gives a path on 20000 vertices in $F$, with first vertex $y$. Both $x$ and $y$ have a neighbor in $K=R\setminus U$. By Lemma~\ref{lem:robust}, a simple path in $K$ on at most nine vertices joins those two neighbors. Concatenate this connector with the required prefix of the path starting at $y$. The two parts avoid $U$ and are disjoint, so the result has precisely $h$ fresh vertices.
+\end{proof}
+\section{Completion of the embedding}
+Start with one vertex of $T$ mapped into $R$. Let $A$ denote the occupied connected subtree of $T$, and $U$ its image. If $A$ is proper, extend from an edge leaving $A$ along unoccupied tree vertices until exactly 20000 new vertices have been selected, or no further extension is possible. In the latter case the last vertex is a leaf of the original tree, because any other neighbor already in the occupied subtree would create a cycle. The tree has no additional edges between this new path and the occupied subtree, again by acyclicity.
+Define
+\[
+P(A)=\left\lfloor\frac{m-|A|}{20000}\right\rfloor+
+\big|\{v\notin A:v\text{ is an original leaf of }T\}\big|.
+\]
+Each such extension decreases $P$ by at least one. We maintain
+\begin{equation}\label{eq:potential}
+|U\cap R|+9P(A)\le\lfloor s/50\rfloor.
+\end{equation}
+Initially $|U\cap R|=1$ and $P(A)\le(m-1)/20000+r$. From \eqref{eq:leaves}, $m\le k$, and $N\ge .9999k$, we have
+\[
+1+9((m-1)/20000+r)\le 1+.000468k
+\le .00079992k-1.02\le\lfloor s/50\rfloor.
+\]
+The middle inequality holds for $k\ge4000000$; the last accounts for both floors. Thus \eqref{eq:potential} holds initially. Before every unfinished step $P(A)\ge1$, as seen from the existence of the extension just described. Lemma~\ref{lem:extend} applies to the image of its initial occupied vertex: $|U|\le m$ and \eqref{eq:potential} permits the nine reserve vertices. The extension preserves the copy and \eqref{eq:potential}, because the reserve cost is at most nine while $P$ decreases by at least one. Induction on the number of unoccupied tree vertices completes the embedding. This contradicts the even-order counterexample.
+
+For odd $n=2k+1$, delete any one host vertex. At least $k$ of the original $k+1$ high vertices remain and have degree at least $k$. Apply the even-order result to that induced subgraph. This proves Theorem~\ref{thm:main} for every $n$.
+\section*{Formalization}
+The accompanying source package contains the literal all-orders declaration
+\texttt{Erdos580.median\_tree\_all\_orders\_strict\_literal}.
+It represents both the degree hypothesis and the tree-copy conclusion directly on finite simple graphs. The supplied build script rebuilds the included tree-free edge-bound proof and the complete dependency chain. The new argument has no unproved cycle or partition hypothesis. The earlier additive bound $3m\le2k+7$ is also retained in the source; together the two ranges yield a stronger uniform sufficient condition. The strict coefficient itself is not asserted to be optimal.
+\begin{thebibliography}{9}
+\bibitem{erdos580} Erd\H{o}s Problems, Problem 580, \url{https://www.erdosproblems.com/580}.
+\bibitem{erdos548} Erd\H{o}s Problems, Problem 548, \url{https://www.erdosproblems.com/548}. Accompanying Lean source: \texttt{Erdos548\_192usd\_21h.lean}.
+\bibitem{zhao} Y. Zhao, Proof of the $(n/2\text{--}n/2\text{--}n/2)$ conjecture for large $n$, \emph{Electronic Journal of Combinatorics} 18(1) (2011), P27, \url{https://doi.org/10.37236/514}.
+\end{thebibliography}
+\end{document}

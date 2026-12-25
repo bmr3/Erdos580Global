@@ -1,0 +1,2 @@
+'Erdos580.daniel_range_included' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.daniel_range_strict_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

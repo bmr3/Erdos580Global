@@ -1,0 +1,2 @@
+'Erdos580.induced_edge_deletion_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.core_peel_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]

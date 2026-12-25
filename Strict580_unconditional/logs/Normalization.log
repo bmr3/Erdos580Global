@@ -1,0 +1,28 @@
+Erdos580/Normalization.lean:18:0: warning: automatically included section variable(s) unused in theorem `Erdos580.contains_mono`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Erdos580/Normalization.lean:37:0: warning: automatically included section variable(s) unused in theorem `Erdos580.erasePair_le`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Erdos580/Normalization.lean:152:0: warning: automatically included section variable(s) unused in theorem `Erdos580.edgeCount_strict`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Erdos580/Normalization.lean:175:0: warning: automatically included section variable(s) unused in theorem `Erdos580.contains_of_clique`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos580.normalize_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

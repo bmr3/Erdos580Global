@@ -1,0 +1,3 @@
+'Erdos580.restore_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.even_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.target27_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]

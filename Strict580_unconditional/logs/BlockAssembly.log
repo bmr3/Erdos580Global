@@ -1,0 +1,2 @@
+'Erdos580.extend_path_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.reserve_path' depends on axioms: [propext, Classical.choice, Quot.sound]

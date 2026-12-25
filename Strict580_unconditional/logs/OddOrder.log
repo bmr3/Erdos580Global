@@ -1,0 +1,2 @@
+'Erdos580.odd_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.target27_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]

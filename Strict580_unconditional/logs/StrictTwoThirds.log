@@ -1,0 +1,3 @@
+'Erdos580.internalSet_leafCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.normalized_core_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.median_tree_all_orders_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]

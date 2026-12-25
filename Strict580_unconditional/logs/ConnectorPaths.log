@@ -1,0 +1,10 @@
+Erdos580/ConnectorPaths.lean:81:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos580/ConnectorPaths.lean:81:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos580/ConnectorPaths.lean:81:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Erdos580.fresh_path_residual' depends on axioms: [propext, Classical.choice, Quot.sound]

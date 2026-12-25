@@ -1,0 +1,7 @@
+Erdos580/ReserveExistence.lean:137:50: warning: unused variable `hJk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos580/ReserveExistence.lean:189:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Erdos580.reserve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

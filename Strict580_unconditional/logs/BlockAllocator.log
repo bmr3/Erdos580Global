@@ -1,0 +1,2 @@
+'Erdos580.allocate_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos580.contains_of_block_plan' depends on axioms: [propext, Classical.choice, Quot.sound]

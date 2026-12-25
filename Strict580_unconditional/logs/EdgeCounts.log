@@ -1,0 +1,8 @@
+Erdos580/EdgeCounts.lean:106:30: warning: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [hL,̵ ̵N̵a̵t̵.̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Erdos580.normalized_edge_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
